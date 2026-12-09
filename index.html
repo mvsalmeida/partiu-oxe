@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partiu, Oxe!</title>
 <meta name="claude:search" content="App de viagem em grupo para compartilhar a programação, o roteiro dia a dia, o cardápio e a lista de supermercado. Os viajantes adicionam compromissos com horário e local, marcam itens comprados e veem a contagem regressiva da viagem. Visual de cartão de embarque em tons de berinjela com uma faixa de arco-íris.">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#35173f">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Partiu, Oxe!">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -363,7 +363,7 @@ route();renderInfo();renderRot();renderMer();renderCard();
 let deferred=null;const bi=$('#btnInstall');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)bi.hidden=false});
 window.addEventListener('appinstalled',()=>{bi.hidden=true;status('App instalado. Ele agora abre direto da tela inicial.')});
 if(ios&&!standalone)bi.hidden=false;
