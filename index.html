@@ -112,6 +112,10 @@ textarea{min-height:80px;resize:vertical}
   .ev p{margin:2px 0 0;color:var(--mut);font-size:15px;overflow-wrap:anywhere;white-space:pre-line}
   .ev a{color:var(--acc);font-size:14px;display:inline-flex;gap:4px;align-items:center;margin-top:4px}
   .acts{display:flex}
+  .loc{display:flex;gap:4px;align-items:center;color:var(--mut);font-size:14px;margin-top:4px}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .ev .nav a{margin:0;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:34px;text-decoration:none;font-weight:600}
+  .ev .nav a:hover{border-color:var(--acc)}
   @media(max-width:600px){.ev{grid-template-columns:56px minmax(0,1fr) auto}.ev .k{display:none}.ev time{font-size:17px}}
   </style>
   <section id="v-roteiro" hidden>
@@ -225,7 +229,8 @@ function renderRot(){
     const t=k?fmt(k,{weekday:'long',day:'numeric',month:'long'}):'Sem data definida';
     return `<div class="day"><h3><span>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span><small>${g[k].length} ${g[k].length===1?'item':'itens'}</small></h3>${g[k].map(e=>{
       const tp=TIPOS[e.tipo]||TIPOS.outro;
-      const map=e.local?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.local)}" target="_blank" rel="noopener">${ic('pin',15)}${esc(e.local)}</a>`:'';
+      const q=encodeURIComponent(e.local||'');
+      const map=e.local?`<div class="loc">${ic('pin',15)}${esc(e.local)}</div><div class="nav"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${ic('pin',15)}Google Maps</a><a href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">${ic('car',15)}Waze</a></div>`:'';
       return `<article class="ev"><time>${esc(e.hora||'—')}</time><span class="k" title="${esc(tp[0])}">${ic(tp[1])}</span><div><h4>${esc(e.titulo)}</h4>${e.notas?`<p>${esc(e.notas)}</p>`:''}${map}</div><div class="acts"><button class="ico" data-ed="${esc(e.id)}" aria-label="Editar">${ic('edit',18)}</button><button class="ico" data-del="${esc(e.id)}" aria-label="Excluir">${ic('trash',18)}</button></div></article>`}).join('')}</div>`}).join('');
 }
 
